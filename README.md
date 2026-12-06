@@ -206,6 +206,12 @@ Drafts a blog post from your own material, such as notes, a log or a merged PR, 
 - **By name:** `/bounds-post draft a post from last week's offline sync fix and its PR`
 - **Just ask:** "Turn the sync bug we fixed last week into a blog post draft."
 
+### bounds-demo-video
+Turns a raw screen recording (or an optional capture when none is provided) into a tight, silent, shareable macOS demo MP4 with clean cuts, smooth subpixel zooms, subtle highlights, minimal thin-font captions, and a verified non-black opening frame.
+
+- **By name:** `/bounds-demo-video turn this recording into a short demo with clean zooms and minimal labels`
+- **Just ask:** "Edit this screen recording into a crisp demo video—cut the waiting, highlight the shortcut, no marketing copy."
+
 ## Improve how you work
 
 ### bounds-retro
