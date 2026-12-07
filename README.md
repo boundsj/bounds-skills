@@ -232,6 +232,12 @@ Keeps agent-facing docs like AGENTS.md short and accurate. It checks the command
 - **By name:** `/bounds-agent-docs shorten this project's AGENTS.md and check its commands`
 - **Just ask:** "Our AGENTS.md is long and half the commands are stale. Clean it up."
 
+### bounds-init
+Sets up a new repository—or backports a bounded subsystem of an existing one—for high-trust agent development: researched stack tooling, enforced modularity, mechanical guardrails, fast CI, tiered local verification, and minimal, ablation-tested agent guidance. Pairs with `bounds-grill`, `bounds-research`, `bounds-architect`, `bounds-agent-docs`, and `bounds-create-verification`.
+
+- **By name:** `/bounds-init set up guardrails, modularity, and fast CI for this new TypeScript service`
+- **Just ask:** "Help me backport strict module boundaries, linting, and fast agent checks onto the payments package in this repo."
+
 ### bounds-cleanup
 Frees disk space without losing work. It measures first, holds back anything uncommitted, unpushed or in use, and deletes only what you approve.
 

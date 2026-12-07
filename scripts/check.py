@@ -37,6 +37,7 @@ NAMES = {
     "bounds-post",
     "bounds-cleanup",
     "bounds-demo-video",
+    "bounds-init",
 }
 
 
