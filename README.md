@@ -272,7 +272,7 @@ After installing, start a fresh agent session and try one skill by name to confi
 
 ## Version
 
-**0.6.0** (tag `v0.6.0`) adds `bounds-demo-video` for turning raw screen recordings (or an optional capture) into tight, silent, shareable macOS demo MP4s with clean cuts, smooth subpixel zooms, subtle highlights, minimal thin-font captions, and verified non-black opening frames. 0.5.0 added optional documentation mode to bounds-grill; 0.4.0 added council, handoff, measure, research, post and cleanup. See [validation](docs/validation.md) for what has been tested on which provider, and [compatibility](docs/compatibility.md) for provider differences.
+**0.7.0** (tag `v0.7.0`) adds `bounds-init` for setting up a new repository—or backporting a bounded subsystem of an existing one—for high-trust agent development with researched stack tooling, enforced modularity, mechanical guardrails, fast CI, tiered local verification, and minimal, ablation-tested agent guidance. 0.6.0 added `bounds-demo-video`; 0.5.0 added optional documentation mode to `bounds-grill`; 0.4.0 added council, handoff, measure, research, post and cleanup. See [validation](docs/validation.md) for what has been tested on which provider, and [compatibility](docs/compatibility.md) for provider differences.
 
 ## Develop
 

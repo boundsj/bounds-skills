@@ -224,3 +224,7 @@ Since the 0.4.0 record: `v0.4.0` was installed from its GitHub tree URL with `sk
 ## 0.6.0 release (2026-12-06)
 
 Release tree: `96b0532` (PR #32, adding `bounds-demo-video`) plus this version bump. `python3 scripts/check.py` (34 skills) and `python3 -m unittest discover -s tests` (8 tests) pass on the release tree. `skills/bounds-demo-video/scripts/render.sh` was smoke-tested on macOS against a 3024×1892 screen recording, verifying compilation, 1920×1200 @ 60fps H.264 output, and a crisp non-black Frame 0.
+
+## 0.7.0 release (2026-12-06)
+
+Release tree: `f28e152` (adding `bounds-init`) plus this version bump. `python3 scripts/check.py` (35 skills) and `python3 -m unittest discover -s tests` (8 tests) pass on the release tree.
