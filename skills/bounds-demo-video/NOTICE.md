@@ -1,7 +1,7 @@
 # Attribution
 
-This is an original Bounds skill.
+Bounds demo video incorporates the reusable capture, editing and device rendering
+techniques from the MIT-licensed showcase-video skill. The optional template
+installs Remotion, three.js and other dependencies separately under their own licenses.
 
-Full Bounds and bundle notices are in [LICENSE.txt](LICENSE.txt). The package
-retains the standard Bounds upstream MIT notices for consistency with existing
-skills in this repository.
+See [LICENSE.txt](LICENSE.txt) for Bounds and upstream MIT notices.

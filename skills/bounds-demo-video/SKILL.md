@@ -1,27 +1,26 @@
 ---
 name: bounds-demo-video
-description: "Turn a raw screen recording into a tight, silent, shareable product demo video on macOS with clean cuts, smooth subpixel zooms, subtle highlights, and minimal thin-font captions. Optionally capture footage first when none is provided. Use for factual feature demos; not for marketing trailers or narrated explainers."
+description: "Make a factual, silent product demo on macOS from a screen recording or fresh capture. Use for feature clips, changes in a Git range, synchronized before/after comparisons, multi-device showcases, app tours, text-free loops and capture briefs. Includes smooth zooms, highlights, short captions and optional 3D device frames. Excludes marketing trailers and narration."
 license: MIT
 ---
 
 # Bounds demo video
 
-Turn raw screen footage into a concise, shareable MP4 demo that shows exactly what a feature does, as long as needed and no longer.
+Show the shortest sequence that makes the behavior clear. Use real footage for every UI state. Keep the raw media, edit and export outside the source repository and skill directory.
 
-## Platform gate
+## Choose the scope and format
 
-This skill requires macOS with `swiftc` and `ffmpeg` (`scripts/render.sh` checks both). On Linux or when either tool is missing, stop and report the gap truthfully rather than substituting a jittery fallback.
+- For a feature, identify the action and visible result. For a Git range, read `git log --oneline A..B`, PR titles when available and `git diff --stat A..B`. Group related changes by what viewers can see. Verify those changes on screen before calling them new.
+- For an app tour, list the main surfaces in the order a user would visit them. Resolve material ambiguity before recording.
+- Use the supplied recording first. For new footage, paired takes or a brief, follow [capture](references/capture.md). If asked only for a brief, deliver it here.
 
-## Workflow
+## Make the video
 
-1. **Get footage.** Use the recording the user supplied. If none was provided, read [optional capture](references/capture.md) and capture the target window, simulator, or browser flow first.
-2. **Inspect real frames.** Probe dimensions, fps, and duration with `ffprobe`, then extract a 2 fps frame strip to a scratch folder (`ffmpeg -i <src> -vf "fps=2,scale=1512:-2" ...`). Visually inspect key frames around every interaction—never rely on a text summary alone for UI wording, timestamps, or coordinates.
-3. **Plan cuts, camera, and copy.** Write a JSON edit manifest (`plan.json`) using [manifest schema](references/manifest-schema.md) and apply [craft checklist](references/craft-checklist.md):
-   - Cut dead air, mouse hunting, typos, and long spinners.
-   - Keep `1.0×` speed for the first demonstration of the core action and the final result; use `1.8×–2.5×` with `0.25–0.35s` cross-dissolves for repetitive middle steps.
-   - Open on a crisp, un-faded Frame 0 (`fadeIn: 0`) so chat and PR thumbnails are never black.
-   - Strip background audio by default unless the user explicitly asks to keep it.
-   - Use thin-font captions (3–6 words) describing literally what is happening—no marketing copy—placed in empty canvas space.
-   - Use smooth zooms (`1.0×` context → `1.35×–1.60×` focus → `1.0×` settle) and subtle hairline highlights on active text entry, selections, or popovers.
-4. **Render.** Run `bash scripts/render.sh <plan.json> [output.mp4]` from this skill directory.
-5. **Verify before handoff.** Extract stills from the rendered MP4—**always including `t = 0.0`** plus each key beat—and inspect them visually. Confirm Frame 0 is clean, highlights align tightly, captions never overlap UI, and edges are not awkwardly clipped. Fix and re-render once if needed, then report the output path, duration, resolution, and edits made.
+Rendering requires macOS, `swiftc`, `ffmpeg` and `ffprobe`. Report missing prerequisites. Run commands from this skill directory unless specified otherwise.
+
+1. **Inspect and screen originals.** Follow [privacy and visual checks](references/checks.md). Probe dimensions, duration and fps. Inspect actual frames around every action to locate labels, timestamps and coordinates. Exclude private shots.
+2. **Choose one renderer.** Use the [craft checklist](references/craft-checklist.md) throughout.
+   - **Default for a recording or loop.** Write [plan.json](references/manifest-schema.md). Cut dead time, keep the first action and result at normal speed, zoom smoothly to the target, then return to context. Run `bash scripts/render.sh /absolute/plan.json /absolute/demo.mp4`.
+   - **Device showcase, comparison or multi-clip tour.** Follow [showcase](references/showcase.md) to import safe shots, align actions and render with the bundled Remotion and three.js template. Only this path needs Node and npm.
+3. **Check the encoded file.** Repeat the privacy scan. Inspect frame zero, each action, cuts and the settled result. Review motion at normal speed when possible. Correct issues and recheck the export.
+4. **Deliver** the absolute output path, duration, resolution, sections or edits, omitted shots and any unverified checks. Disclose modeled movements, added touch cues or holds that could change how behavior is understood. Keep the editable project local for revisions.
