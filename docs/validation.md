@@ -228,3 +228,7 @@ Release tree: `96b0532` (PR #32, adding `bounds-demo-video`) plus this version b
 ## 0.7.0 release (2026-12-06)
 
 Release tree: `f28e152` (adding `bounds-init`) plus this version bump. `python3 scripts/check.py` (35 skills) and `python3 -m unittest discover -s tests` (8 tests) pass on the release tree.
+
+## 0.8.0 release (2026-12-16)
+
+Release tree: `ff742b0` (adding optional device showcases and privacy checks to `bounds-demo-video`) plus this version bump. `python3 scripts/check.py` (35 skills) and `python3 -m unittest discover -s tests` (8 tests) pass on the release tree.
